@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lucky Dice</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div id="header">
+            <div id="header-h1">
+                <img id="header-icon" src="icons/dice.svg" alt="Dice">
+                <h1>Lucky Dice</h1>
+            </div>
+            <div>
+                <p class="sub-title">First to 50 points wins the game!</p>
+            </div>
+        </div>
+        <div id="game-board">
+            <!-- Player 1 Card -->
+            <div id="player-1-card" class="player-card">
+                <div class="player-header">
+                    <h2>Player 1</h2>
+                    <div id="player-1-active" class="badge active">
+                        <p>YOUR TURN!</p>
+                    </div>
+                </div>
+                <div class="player-stats">
+                    <div class="score-display">
+                        <p class="label">Score</p>
+                        <p class="value" id="player-1-score">0</p>
+                    </div>
+                    <div class="stat-row">
+                        <p class="stat-label">Turns Played</p>
+                        <p class="stat-value" id="player-1-turns">0</p>
+                    </div>
+                    <div id="player-one-buttons">
+                        <p class="strike-text">Roll again or strike Player 2?</p>
+                        <div class="strike-buttons">
+                            <button id="player-one-roll-again" class="new-game" onclick="rollDice()">
+                                <span>Roll Again</span>
+                            </button>
+                            <button class="new-game" onclick="strike()">
+                                <span>Strike!</span>
+                            </button> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Card (Center) -->
+            <div class="game-card">
+                <div class="dice-container">
+                    <div class="dice-face">
+                        <p class="dice-digit" id="die-one">1</p>
+                    </div>
+                    <div class="dice-face">
+                        <p class="dice-digit" id="die-two">1</p>
+                    </div>
+                </div>
+                <div class="game-buttons">
+                    <button id="roll-dice-button" class="roll-button" onclick="rollDice()">
+                        <img id="roll-icon" src="icons/dice.svg" alt="Dice">
+                        <span>Roll Dice</span>
+                    </button>
+                    <button id="new-game-button" class="new-game" onclick="newGame()">
+                        <span>New Game</span>
+                    </button>
+                </div>
+                
+            </div>
+
+            <!-- Player 2 Card -->
+            <div id="player-2-card" class="player-card">
+                <div class="player-header">
+                    <h2>Player 2</h2>
+                    <div id="player-2-active" class="badge active">
+                        <p>YOUR TURN!</p>
+                    </div>
+                </div>
+                <div class="player-stats">
+                    <div class="score-display">
+                        <p class="label">Score</p>
+                        <p class="value" id="player-2-score">0</p>
+                    </div>
+                    <div class="stat-row">
+                        <p class="stat-label">Turns Played</p>
+                        <p class="stat-value" id="player-2-turns">0</p>
+                    </div>
+                    <div id="player-two-buttons">
+                        <p class="strike-text">Roll again or strike Player 1?</p>
+                        <div class="strike-buttons">
+                            <button id="player-two-roll-again" class="new-game" onclick="rollDice()">
+                                <span>Roll Again</span>
+                            </button>
+                            <button class="new-game" onclick="strike()">
+                                <span>Strike!</span>
+                            </button> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Turn Indicator -->
+        <div id="turn-indicator">
+            <svg id="turn-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9.93694 15.5C9.84766 15.1539 9.66728 14.8381 9.41456 14.5854C9.16184 14.3327 8.84601 14.1523 8.49994 14.063L2.36494 12.481C2.26027 12.4513 2.16815 12.3883 2.10255 12.3014C2.03696 12.2146 2.00146 12.1088 2.00146 12C2.00146 11.8912 2.03696 11.7854 2.10255 11.6986C2.16815 11.6118 2.26027 11.5487 2.36494 11.519L8.49994 9.93601C8.84589 9.84681 9.16163 9.66658 9.41434 9.41404C9.66705 9.16151 9.8475 8.84589 9.93694 8.50001L11.5189 2.36501C11.5483 2.25992 11.6113 2.16735 11.6983 2.1014C11.7852 2.03545 11.8913 1.99976 12.0004 1.99976C12.1096 1.99976 12.2157 2.03545 12.3026 2.1014C12.3896 2.16735 12.4525 2.25992 12.4819 2.36501L14.0629 8.50001C14.1522 8.84608 14.3326 9.1619 14.5853 9.41462C14.838 9.66734 15.1539 9.84773 15.4999 9.93701L21.6349 11.518C21.7404 11.5471 21.8335 11.61 21.8998 11.6971C21.9661 11.7841 22.002 11.8906 22.002 12C22.002 12.1094 21.9661 12.2159 21.8998 12.3029C21.8335 12.39 21.7404 12.4529 21.6349 12.482L15.4999 14.063C15.1539 14.1523 14.838 14.3327 14.5853 14.5854C14.3326 14.8381 14.1522 15.1539 14.0629 15.5L12.4809 21.635C12.4515 21.7401 12.3886 21.8327 12.3016 21.8986C12.2147 21.9646 12.1086 22.0003 11.9994 22.0003C11.8903 22.0003 11.7842 21.9646 11.6973 21.8986C11.6103 21.8327 11.5473 21.7401 11.5179 21.635L9.93694 15.5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 3V7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 5H18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 17V19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 18H3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            <p id="turn-text">Player 1's turn</p>
+        </div>
+
+        <!-- Game Info Section -->
+        <div id="game-info">
+            <!-- Game Rules Card -->
+            <div class="info-card">
+                <h3>Game Rules</h3>
+                <div class="rules-container">
+                    <div class="rule-item">
+                        <p class="rule-title">Regular Roll</p>
+                        <p class="rule-description">Sum of both dice</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-title">Even Doubles</p>
+                        <p class="rule-description">Triple the points! (e.g., 4+4 = 24)</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-title">Odd Doubles</p>
+                        <p class="rule-description">Roll again or strike other player (-10 points)</p>
+                    </div>
+                    <div class="rule-item">
+                        <p class="rule-title">Lucky 7</p>
+                        <p class="rule-description">15 points + get an extra turn!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Rolls Card -->
+            <div class="info-card">
+                <h3>Recent Rolls</h3>
+                <div id="recent-rolls-container" class="empty">
+                    <p class="empty-state">No rolls yet - start playing!</p>
+                    <!-- <div class="roll-item">
+                        <div class="roll-info">
+                            <p class="roll-player" >Player 1</p> 
+                            <p class="roll-result" >+9 points</p>
+                        </div>
+                        <div class="roll-badge" >
+                            <p>4+5</p>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+    </body>
+</html>

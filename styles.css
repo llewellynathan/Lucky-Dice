@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, p {
+    margin: 0;
+}
+
+body {
+    background-color: #02000D;
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+#header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+#header-h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 48px;
+}
+
+#header-icon {
+    width: 40px;
+    height: 40px;
+}
+
+h1 {
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 600;
+}
+
+.sub-title {
+    font-size: 24px;
+    line-height: 24px;
+    color: #99A1AF;
+}
+
+/* Game Board Layout */
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 410px);
+    gap: 24px;
+    border: 0;
+}
+
+/* Player Card Styles */
+.player-card {
+    background-color: #100E18;
+    border: 1px solid #1E2939;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 316px;
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+}
+
+.player-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.3125px;
+    color: #ffffff;
+}
+
+.badge {
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 0 8px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge.active {
+    background-color: #155DFC;
+    color: #100E18;
+}
+
+.badge p {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #ffffff;
+}
+
+.player-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.score-display {
+    background-color: #02000D;
+    border: 1px solid #1E2939;
+    border-radius: 8px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 82px;
+}
+
+.score-display .label {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+}
+
+.score-display .value {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.3125px;
+    color: #ffffff;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20px;
+}
+
+.stat-label {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #D1D5DC;
+    text-align: right;
+}
+
+.strike-text {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #D1D5DC;
+    margin-bottom: 12px; 
+}
+
+.strike-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Game Card (Center) Styles */
+.game-card {
+    background-color: #100E18;
+    border: 1px solid #1E2939;
+    border-radius: 16px;
+    padding: 1px;
+    height: 316px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding-bottom: 24px;
+}
+
+/* Dice Container */
+.dice-container {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+}
+
+.dice-face {
+    width: 80px;
+    height: 80px;
+    background-color: #ffffff;
+    border: 2px solid #E5E7EB;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 34px;
+}
+
+.dice-digit {
+    font-family: 'Domine', sans-serif;
+    color: #101828;
+    font-size: 40px;
+}
+
+/* Game Buttons */
+.game-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Roll Button */
+.roll-button {
+    width: 360px;
+    height: 48px;
+    background: linear-gradient(90deg, #155DFC 0%, #2B7FFF 100%);
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0px 10px 15px -3px rgba(43, 127, 255, 0.2),
+                0px 4px 6px -4px rgba(43, 127, 255, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roll-button:hover {
+    transform: translateY(-2px);
+    /* box-shadow: 0px 15px 20px -3px rgba(43, 127, 255, 0.3),
+                0px 6px 8px -4px rgba(43, 127, 255, 0.3); */
+}
+
+.roll-button:active {
+    transform: translateY(0);
+}
+
+.roll-button span {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #ffffff;
+}
+
+#roll-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* New Game Button */
+.new-game {
+    width: 360px;
+    height: 48px;
+    background: #1E2939;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.new-game:hover {
+    transform: translateY(-2px);
+}
+
+.new-game:active {
+    transform: translateY(0);
+}
+
+.new-game span {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #ffffff;
+}
+
+/* Turn Indicator */
+#turn-indicator {
+    background-color: #100E18;
+    border: 1px solid #1E2939;
+    border-radius: 16px;
+    padding: 1px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 64px;
+    width: 1278px;
+}
+
+#turn-indicator.win  {
+    background-color: #efb804;
+    color: #1E2939;
+    border-radius: 16px;
+    padding: 1px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 64px;
+    width: 1278px;
+}
+
+
+#turn-icon {
+    width: 24px;
+    height: 24px;
+}
+
+#turn-icon.win path{
+    width: 24px;
+    height: 24px;
+    stroke: #1E2939;
+}
+
+#turn-text {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.3125px;
+    color: #ffffff;
+}
+
+#turn-text.win {
+    color: #1E2939;
+}
+
+/* Game Info Section */
+#game-info {
+    display: grid;
+    grid-template-columns: repeat(2, 626px);
+    gap: 24px;
+    margin-top: 32px;
+    width: 1278px;
+}
+
+/* Info Card Styles */
+.info-card {
+    background-color: #100E18;
+    border: 1px solid #1E2939;
+    border-radius: 16px;
+    padding: 24px 24px 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.3125px;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Game Rules Styles */
+.rules-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule-item {
+    background-color: #171521;
+    border: 1px solid #1E2939;
+    border-radius: 8px;
+    padding: 13px 24px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.rule-title {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #E5E7EB;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.rule-description {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Recent Rolls Styles */
+#recent-rolls-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 84px;
+}
+
+#recent-rolls-container.empty {
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+    text-align: center;
+}
+
+/* Roll History Item */
+.roll-item {
+    background-color: #171521;
+    border: 1px solid #1E2939;
+    border-radius: 8px;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.roll-info {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.roll-player {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #E5E7EB;
+}
+
+.roll-result {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+}
+
+.roll-badge {
+    border: 1px solid #364153;
+    border-radius: 8px;
+    padding: 5px 9px;
+}
+
+.roll-dice {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.1504px;
+    color: #6A7282;
+}
